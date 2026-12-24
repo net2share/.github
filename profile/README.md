@@ -52,9 +52,9 @@ DNS tunneling encapsulates data within DNS queries and responses, allowing traff
 A CLI tool to deploy and manage DNS tunnel servers on Linux. Run single tunnels or scale with the built-in DNS router for multi-tunnel setups.
 
 - Two operating modes: single-tunnel (one active) and multi-tunnel (DNS router with domain-based routing)
-- Transports: Slipstream (high-performance, TLS) and DNSTT (Curve25519 encryption)
-- Backends: SOCKS (built-in microsocks), SSH, Shadowsocks (SIP003 plugin), Custom (any TCP address, e.g., MTProxy)
-- Auto-generated TLS certificates (Slipstream) and Curve25519 keys (DNSTT)
+- Transports: Slipstream (high-performance, TLS), DNSTT and VayDNS (both with Curve25519 keys)
+- Backends: SOCKS (built-in SOCKS5 proxy), SSH, Shadowsocks (SIP003 plugin), Custom (any TCP address, e.g., MTProxy)
+- Auto-generated TLS certificates (Slipstream) and Curve25519 keys (DNSTT, VayDNS)
 - Interactive menu and full CLI support
 - Config file management: load, export, and validate configurations
 - systemd service management with security hardening
@@ -68,8 +68,7 @@ A cross-platform client tool for connecting to DNS tunnel servers from restricte
 - Transports: Slipstream (TLS) and DNSTT (Curve25519), with SOCKS, SSH, and Shadowsocks (SIP003 plugin) backends
 - Daemon mode with IPC for background operation and systemd integration (Linux)
 - Single SOCKS gateway proxy that routes to the active tunnel
-- Local DNS proxy with health-aware upstream selection and latency-based routing
-- Tunnel import from `dnstm://` URLs for quick setup
+- Tunnel import from [`dnst://` URLs](https://github.com/net2share/dnst-url-spec) for quick setup
 - Interactive TUI menu and full CLI support
 - Binary management with self-update and version tracking
 
@@ -113,11 +112,15 @@ The official documentation website for Net2Share, hosted at [net2share.com](http
 
 #### [slipstream-rust-build](https://github.com/net2share/slipstream-rust-build)
 
-An automated mirror of the upstream Slipstream Rust project that continuously syncs and builds fresh binaries via GitHub Actions. Whenever the upstream project updates, this repository automatically compiles and releases binaries for x86_64 and ARM64 Linux—so you always have access to the latest version without needing to build from source. dnstm fetches the latest binaries directly from this project's release artifacts.
+An automated mirror of the upstream Slipstream Rust project that continuously syncs and builds fresh binaries via GitHub Actions. Whenever the upstream project updates, this repository automatically compiles and releases binaries for x86_64 and ARM64 Linux—so you always have access to the latest version without needing to build from source. Each dnstm release installs a pinned version from this project's release artifacts.
 
 #### [dnstt](https://github.com/net2share/dnstt)
 
-A mirror of the original DNSTT project with pre-compiled binaries available in GitHub Releases. DNSTT is a userspace DNS tunnel that enables secure, covert communication through DNS queries using DoH (DNS over HTTPS), DoT (DNS over TLS), and standard UDP DNS. It uses Noise protocol encryption for end-to-end security, ensuring your traffic remains private even from intermediate DNS resolvers. dnstm fetches the latest binaries directly from this project's release artifacts.
+A mirror of the original DNSTT project with pre-compiled binaries available in GitHub Releases. DNSTT is a userspace DNS tunnel that enables secure, covert communication through DNS queries using DoH (DNS over HTTPS), DoT (DNS over TLS), and standard UDP DNS. It uses Noise protocol encryption for end-to-end security, ensuring your traffic remains private even from intermediate DNS resolvers. Each dnstm release installs a pinned version from this project's release artifacts.
+
+#### [VayDNS](https://github.com/net2share/vaydns)
+
+A fork of DNSTT with protocol optimizations and additional features, such as more DNS record types and automatic reconnection. Its wire format differs from DNSTT by default; a compatibility mode works with original DNSTT clients and servers. Each dnstm release installs a pinned version from this project's release artifacts.
 
 #### [dnstt-revived](https://github.com/net2share/dnstt-revived)
 
@@ -127,7 +130,7 @@ A fork of DNSTT with improvements tailored for the current Iranian network condi
 
 #### [microsocks-build](https://github.com/net2share/microsocks-build)
 
-Automated builds of the lightweight microsocks SOCKS5 proxy server. This repository monitors the upstream project daily and produces statically-linked binaries for multiple architectures (x86_64, i686, ARM64, ARM) using musl libc—resulting in portable executables that work across different Linux systems without dependency headaches. dnstm fetches the latest binaries directly from this project's release artifacts.
+Automated builds of the lightweight microsocks SOCKS5 proxy server. This repository monitors the upstream project daily and produces statically-linked binaries for multiple architectures (x86_64, i686, ARM64, ARM) using musl libc—resulting in portable executables that work across different Linux systems without dependency headaches. dnstm used these up to v0.7.1; since v0.8.0 it has its own SOCKS5 proxy.
 
 ## Technical Diagrams
 
@@ -152,7 +155,7 @@ flowchart TB
         end
 
         subgraph backends["Backends"]
-            SOCKS[microsocks<br/>SOCKS5 Proxy]
+            SOCKS[Built-in<br/>SOCKS5 Proxy]
             SSH[SSH Server<br/>:22]
             SS[Shadowsocks<br/>SIP003 Plugin]
             CUSTOM[Custom<br/>Any TCP Address]
@@ -166,7 +169,7 @@ flowchart TB
     subgraph artifacts["Binary Sources"]
         J[slipstream-rust-build]
         K[dnstt releases]
-        L[microsocks-build]
+        L[vaydns releases]
     end
 
     DR --> T1
@@ -180,7 +183,7 @@ flowchart TB
 
     J -.->|slipstream-server| dnstm
     K -.->|dnstt-server| dnstm
-    L -.->|microsocks| dnstm
+    L -.->|vaydns-server| dnstm
 ```
 
 ### Client-Side Architecture
@@ -200,7 +203,6 @@ flowchart TB
         direction TB
         E[Daemon / Engine]
         GW[SOCKS Gateway]
-        DP[DNS Proxy<br/>Health-Aware Upstreams]
     end
 
     subgraph transports["Transport Instances"]
@@ -214,13 +216,12 @@ flowchart TB
 
     A -->|raw IPs| S1
     S1 -->|responding resolvers| S2
-    S2 -->|tunnel-capable resolvers| DP
+    S2 -->|tunnel-capable resolvers| E
     E --> GW
-    E --> DP
     E --> transports
     I -->|SOCKS5| GW
     GW -->|active tunnel| transports
-    transports -->|DNS queries via| DP
+    transports -->|DNS queries| R[Recursive DNS Resolver]
 ```
 
 ### Project Dependencies
@@ -247,7 +248,7 @@ flowchart LR
     subgraph builds["Binary Builds"]
         F[slipstream-rust-build]
         G[dnstt]
-        H[microsocks-build]
+        H[vaydns]
     end
 
     subgraph mobile["Mobile"]
