@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 340" role="img" aria-labelledby="d">
+<title id="d">DNSTM on the server installs sshtun-user, VayDNS, DNSTT and Slipstream. DNSTC on your computer installs DNSTT and Slipstream. DNSTM creates dnst:// links, and DNSTC imports them.</title>
+<style>text{font:16px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;text-anchor:middle;fill:#E6EDF3}.m{font:15.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.s{font-size:14px;fill:#9198A1}rect,path{fill:none;stroke:#E6EDF3;stroke-width:1.3}.n{stroke:#9198A1;stroke-width:1}.h{stroke:#565E67;stroke-width:1.2}.t{stroke:#FF4A1C;stroke-width:3}</style>
+<text class="s" x="81" y="111">on the server</text>
+<text class="s" x="440" y="30">programs that they install</text>
+<text class="s" x="799" y="171">on your computer</text>
+<rect x="1" y="124" width="160" height="58"/><text x="81" y="158">DNSTM</text>
+<rect x="719" y="184" width="160" height="58"/><text x="799" y="218">DNSTC</text>
+<rect x="355" y="52" width="170" height="46"/><text x="440" y="81">sshtun-user</text>
+<rect x="355" y="112" width="170" height="46"/><text x="440" y="141">VayDNS</text>
+<rect x="355" y="172" width="170" height="46"/><text x="440" y="201">DNSTT</text>
+<rect x="355" y="232" width="170" height="46"/><text x="440" y="261">Slipstream</text>
+<path d="M161 153H258M258 75V255M258 75H355M258 135H355M258 195H355M258 255H355"/>
+<path d="M719 213H622M622 195V255M622 195H525M622 255H525"/>
+<path class="t" d="M81 184V326H799V244" stroke-dasharray="3 5"/>
+<text class="s" x="440" y="316">dnst:// links</text>
+</svg>

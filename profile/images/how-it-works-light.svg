@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 162" role="img" aria-labelledby="d">
+<title id="d">An app on your computer uses the tunnel client. The client sends DNS queries through the restricted network to a DNS resolver. The resolver passes them on to the tunnel server, which connects to websites and services.</title>
+<style>text{font:16px -apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif;text-anchor:middle;fill:#1F2328}.m{font:15.5px ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,'Liberation Mono',monospace}.s{font-size:14px;fill:#59636E}rect,path{fill:none;stroke:#1F2328;stroke-width:1.3}.n{stroke:#59636E;stroke-width:1}.h{stroke:#AFB8C1;stroke-width:1.2}.t{stroke:#FF4A1C;stroke-width:3}</style>
+<path class="n" d="M1 44v-8H270v8"/><text class="s" x="135.5" y="25">your computer</text>
+<path class="n" d="M610 44v-8H752v8"/><text class="s" x="681" y="25">set up with DNSTM</text>
+<path class="h" d="M323 50L329 44M323 59L338 44M323 68L347 44M323 77L349 51M323 86L349 60M323 95L349 69M323 104L349 78M323 113L349 87M323 122L349 96M323 131L349 105M329 134L349 114M338 134L349 123M347 134L349 132"/>
+<path d="M97 91H128M752 91H783"/>
+<rect x="1" y="62" width="96" height="58"/><text x="49" y="96">app</text>
+<rect x="128" y="62" width="142" height="58"/><text x="199" y="96">tunnel client</text>
+<rect x="402" y="62" width="126" height="58"/><text x="465" y="87">DNS resolver</text>
+<rect x="610" y="62" width="142" height="58"/><text x="681" y="96">tunnel server</text>
+<rect x="783" y="62" width="96" height="58"/><text x="831" y="96">internet</text>
+<path class="t" d="M270.7 103H402M528 103H609.3"/>
+<path class="t" d="M402 103H528" stroke-dasharray="3 5"/>
+<text class="s" x="336" y="25">restricted network</text>
+<text class="s" x="336" y="154">DNS queries</text>
+<text class="s" x="569" y="154">DNS</text>
+</svg>
