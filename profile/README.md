@@ -115,10 +115,6 @@ Creates and manages SSH users on a Linux server. They can only open tunnels (SOC
 
 The Go library that our tools share: menus and other terminal output, detection of the operating system, and download and update of programs.
 
-### [microsocks-build](https://github.com/net2share/microsocks-build)
-
-Builds of the small SOCKS5 server [MicroSocks](https://github.com/rofl0r/microsocks) for Linux. DNSTM used them up to v0.7.1, and has its own proxy since v0.8.0. The repository is archived.
-
 ## Diagrams
 
 ### Inside a DNSTM Server
