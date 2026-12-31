@@ -18,23 +18,10 @@ A DNS tunnel has two sides: a server with free internet access, which you or som
 
 ## How a DNS Tunnel Works
 
-```mermaid
-flowchart TB
-    subgraph restricted["Restricted network"]
-        direction LR
-        app["Browser or app"] <--> client["Tunnel client<br/>DNSTC or<br/>vaydns-client"]
-    end
-
-    resolver["Recursive DNS resolver"]
-
-    subgraph open["Open internet"]
-        direction LR
-        server["Tunnel server<br/>set up with<br/>DNSTM"] <--> web["Websites<br/>and services"]
-    end
-
-    restricted <-->|DNS| resolver
-    resolver <-->|DNS| open
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/how-it-works-dark.svg">
+  <img src="images/how-it-works-light.svg" alt="An app on your computer uses the tunnel client. The client sends DNS queries through the restricted network to a DNS resolver. The resolver passes them on to the tunnel server, which is set up with DNSTM and connects to the internet.">
+</picture>
 
 1. An app sends its traffic to the tunnel client, through a port on the same computer.
 2. The client puts the data into DNS queries for names below the tunnel's domain, and sends them to a recursive resolver.
@@ -119,68 +106,30 @@ The Go library that our tools share: menus and other terminal output, detection 
 
 ### Inside a DNSTM Server
 
-```mermaid
-flowchart LR
-    resolver["DNS resolvers"]
+In single mode, one tunnel is active:
 
-    subgraph server["DNSTM server"]
-        subgraph single["Single mode"]
-            active["Active tunnel<br/>port 53"]
-        end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/single-mode-dark.svg">
+  <img src="images/single-mode-light.svg" alt="DNS resolvers send the queries to port 53 of the server, where the active tunnel listens. It hands the traffic to its backend, which connects to the internet.">
+</picture>
 
-        subgraph multi["Multi mode"]
-            router["DNS router<br/>port 53"]
-            t1["Tunnel 1<br/>t1.example.com"]
-            t2["Tunnel 2<br/>t2.example.com"]
-        end
+In multi mode, several tunnels run at once behind a DNS router:
 
-        subgraph backends["Backends"]
-            socks["Built-in SOCKS5 proxy"]
-            ssh["SSH server"]
-            ss["Shadowsocks<br/>Slipstream only"]
-            custom["Any TCP address"]
-        end
-    end
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/multi-mode-dark.svg">
+  <img src="images/multi-mode-light.svg" alt="DNS resolvers send the queries to port 53 of the server, where the DNS router listens. It passes each query on to the tunnel of that domain. The tunnels hand the traffic to their backends, which connect to the internet.">
+</picture>
 
-    resolver --> active
-    resolver --> router
-    router --> t1
-    router --> t2
-    active --> backends
-    t1 --> backends
-    t2 --> backends
-    backends --> web["Internet"]
-```
-
-A server runs in one of the two modes. Each tunnel uses one transport and one backend.
+Each tunnel uses one transport and one backend.
 
 ### How the Projects Fit Together
 
-```mermaid
-flowchart LR
-    corelib["go-corelib"]
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/projects-dark.svg">
+  <img src="images/projects-light.svg" alt="DNSTM on the server installs sshtun-user, VayDNS, DNSTT and Slipstream. DNSTC on your computer installs DNSTT and Slipstream. DNSTM creates dnst:// links, and DNSTC imports them.">
+</picture>
 
-    subgraph programs["Programs that DNSTM or DNSTC install"]
-        sshtun["sshtun-user"]
-        vaydns["VayDNS"]
-        dnstt["dnstt"]
-        slip["slipstream-<br/>rust-build"]
-    end
-
-    dnstm["DNSTM"]
-    dnstc["DNSTC"]
-
-    corelib --> sshtun
-    sshtun --> dnstm
-    vaydns --> dnstm
-    dnstt --> dnstm
-    slip --> dnstm
-    dnstt --> dnstc
-    slip --> dnstc
-    dnstm -.->|dnst:// links| dnstc
-```
-
-An arrow goes from a project to the one that uses it. The dotted one stands for the links that DNSTM creates and DNSTC imports. DNSTM and DNSTC use go-corelib as well.
+The dotted line stands for the links that DNSTM creates and DNSTC imports. DNSTM, DNSTC and sshtun-user are built with go-corelib.
 
 ## Contributing
 
