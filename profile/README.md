@@ -96,7 +96,7 @@ A copy of [slipstream-rust](https://github.com/Mygod/slipstream-rust) with progr
 
 ### [sshtun-user](https://github.com/net2share/sshtun-user)
 
-Creates and manages SSH users on a Linux server. They can only open tunnels (SOCKS proxy and local port forwarding), and have no shell. They log in with a password or a key. It also hardens the settings of the SSH server for them, and sets up fail2ban against password guessing. DNSTM installs it and uses it for its SSH tunnel users.
+Creates and manages SSH users on a Linux server. They can only open tunnels (SOCKS proxy and local port forwarding), and have no shell. They log in with a password or a key. It also hardens the settings of the SSH server, for all logins, and sets up fail2ban against password guessing. DNSTM installs it and uses it for its SSH tunnel users.
 
 ### [go-corelib](https://github.com/net2share/go-corelib)
 
