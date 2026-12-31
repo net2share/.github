@@ -1,6 +1,6 @@
 # Net2Share
 
-We are a group of independent developers. We build tools that help people stay connected when their internet is restricted or censored, wherever they live. **You are not alone!** 🫂
+We are a group of independent developers. We build tools that help people stay connected when their internet is restricted or censored, wherever they live.
 
 Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so they often still work in networks where little else gets through. They are slower than a VPN or a normal proxy, so they are best for the times when those are blocked.
 
