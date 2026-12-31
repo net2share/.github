@@ -19,23 +19,21 @@ A DNS tunnel has two sides: a server with free internet access, which you or som
 ## How a DNS Tunnel Works
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph restricted["Restricted network"]
-        app["Browser or app"]
-        client["Tunnel client<br/>DNSTC or<br/>vaydns-client"]
+        direction LR
+        app["Browser or app"] <--> client["Tunnel client<br/>DNSTC or<br/>vaydns-client"]
     end
 
-    resolver["Recursive<br/>DNS resolver"]
+    resolver["Recursive DNS resolver"]
 
     subgraph open["Open internet"]
-        server["Tunnel server<br/>set up with DNSTM"]
-        web["Websites and services"]
+        direction LR
+        server["Tunnel server<br/>set up with<br/>DNSTM"] <--> web["Websites<br/>and services"]
     end
 
-    app <--> client
-    client <-->|DNS| resolver
-    resolver <-->|DNS| server
-    server <--> web
+    restricted <-->|DNS| resolver
+    resolver <-->|DNS| open
 ```
 
 1. An app sends its traffic to the tunnel client, through a port on the same computer.
