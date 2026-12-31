@@ -11,7 +11,7 @@ Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so
 | Run a DNS tunnel server | [DNSTM](#dnstm) |
 | Connect to a tunnel from your computer | [`vaydns-client`](#vaydns) for VayDNS tunnels, [DNSTC](#dnstc) for DNSTT and Slipstream |
 | Find DNS resolvers that work with a DNSTT or Slipstream tunnel | [dnst-scanner](#dnst-scanner) |
-| Give a server without free internet access a way out | DNSTM's [reverse tunnels](https://github.com/net2share/dnstm/blob/main/docs/REVERSE.md) |
+| Upload fast from a server on a restricted network | DNSTM's [reverse tunnels](https://github.com/net2share/dnstm/blob/main/docs/REVERSE.md) |
 | Create SSH accounts that can only open tunnels | [sshtun-user](#sshtun-user) |
 
 A DNS tunnel has two sides: a server with free internet access, which you or somebody you trust sets up with DNSTM, and a client on your computer. For a new tunnel, we suggest VayDNS. We have no app for phones.
