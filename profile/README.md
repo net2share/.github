@@ -117,7 +117,7 @@ The Go library that our tools share: menus and other terminal output, detection 
 
 ### [microsocks-build](https://github.com/net2share/microsocks-build)
 
-Builds of the small SOCKS5 server [MicroSocks](https://github.com/rofl0r/microsocks) for Linux. DNSTM used them up to v0.7.1, and has its own proxy since v0.8.0.
+Builds of the small SOCKS5 server [MicroSocks](https://github.com/rofl0r/microsocks) for Linux. DNSTM used them up to v0.7.1, and has its own proxy since v0.8.0. The repository is archived.
 
 ## Diagrams
 
