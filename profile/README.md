@@ -46,7 +46,7 @@ The DNS Tunnel Manager sets up and manages tunnel servers on Linux, with a menu,
 - **Transports:** VayDNS, DNSTT and Slipstream
 - **Backends:** a built-in SOCKS5 proxy, SSH, Shadowsocks (with Slipstream only), or any TCP address, such as an MTProto proxy
 - **Two modes:** one active tunnel, or several at once behind a DNS router that sorts queries by domain
-- **Reverse tunnels:** give a server without free internet access a way out through another server
+- **Reverse tunnels:** fast uploads from a server on a restricted network, through another server. They might also help if that server cannot reach any DNS resolver.
 - **Sharing:** `dnst://` links with everything a client needs, including passwords. Send them only to people who may use the tunnel.
 - **Setup:** creates keys and certificates, systemd services and firewall rules, and manages SSH tunnel users
 
