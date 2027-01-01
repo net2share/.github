@@ -1,5 +1,7 @@
 # Staying Anonymous While Contributing
 
+[فارسی](docs/fa/STAYING-ANONYMOUS.md)
+
 If you need to remain anonymous while contributing to Net2Share projects, follow these steps to protect your identity.
 
 ## 1. Create a New GitHub Account
