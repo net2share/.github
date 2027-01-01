@@ -74,7 +74,7 @@ The specification of `dnst://` links, which hold the full configuration of a DNS
 
 ### [VayDNS](https://github.com/net2share/vaydns)
 
-Our own DNS tunnel, a fork of DNSTT, and the one that we develop actively.
+Our own DNS tunnel, and the one that we develop actively.
 
 - Works over DNS over HTTPS, DNS over TLS, and plain DNS over UDP or TCP
 - Encrypts the traffic between client and server, and checks the server by its public key
