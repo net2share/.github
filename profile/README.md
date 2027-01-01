@@ -12,7 +12,7 @@ Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so
 | Connect to a tunnel from your computer | [`vaydns-client`](#vaydns) for VayDNS tunnels, [DNSTC](#dnstc) for DNSTT and Slipstream |
 | Find DNS resolvers that work with a DNSTT or Slipstream tunnel | [dnst-scanner](#dnst-scanner) |
 | Upload fast from a server on a restricted network | DNSTM's [reverse tunnels](https://github.com/net2share/dnstm/blob/main/docs/REVERSE.md) |
-| Create SSH accounts that can only open tunnels | [sshtun-user](#sshtun-user) |
+| Create SSH accounts that can only open tunnels | [SSH Tunnel Users](#ssh-tunnel-users) |
 
 A DNS tunnel has two sides: a server with free internet access, which you or somebody you trust sets up with DNSTM, and a client on your computer. For a new tunnel, we suggest VayDNS. We have no app for phones.
 
@@ -94,7 +94,7 @@ A copy of [slipstream-rust](https://github.com/Mygod/slipstream-rust) with progr
 
 ## Other Tools
 
-### [sshtun-user](https://github.com/net2share/sshtun-user)
+### [SSH Tunnel Users](https://github.com/net2share/sshtun-user)
 
 Creates and manages SSH users on a Linux server. They can only open tunnels (SOCKS proxy and local port forwarding), and have no shell. They log in with a password or a key. It also hardens the settings of the SSH server, for all logins, and sets up fail2ban against password guessing. DNSTM installs it and uses it for its SSH tunnel users.
 
@@ -126,10 +126,10 @@ Each tunnel uses one transport and one backend.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="images/projects-dark.svg">
-  <img src="images/projects-light.svg" alt="DNSTM on the server installs sshtun-user, VayDNS, DNSTT and Slipstream. DNSTC on your computer installs DNSTT and Slipstream. DNSTM creates dnst:// links, and DNSTC imports them.">
+  <img src="images/projects-light.svg" alt="DNSTM on the server installs SSH Tunnel Users, VayDNS, DNSTT and Slipstream. DNSTC on your computer installs DNSTT and Slipstream. DNSTM creates dnst:// links, and DNSTC imports them.">
 </picture>
 
-The dotted line stands for the links that DNSTM creates and DNSTC imports. DNSTM, DNSTC and sshtun-user are built with go-corelib.
+The dotted line stands for the links that DNSTM creates and DNSTC imports. DNSTM, DNSTC and SSH Tunnel Users are built with go-corelib.
 
 ## Contributing
 
