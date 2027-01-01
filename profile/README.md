@@ -4,6 +4,8 @@ We are a group of independent developers. We build tools that help people stay c
 
 Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so they often still work in networks where little else gets through. They are slower than a VPN or a normal proxy, so they are best for the times when those are blocked.
 
+**Guides and documentation are on [net2share.com](https://net2share.com), in English and [Persian](https://net2share.com/fa/).**
+
 ## Where to Start
 
 | You want to | Use |
@@ -11,7 +13,7 @@ Most of our work is about DNS tunnels. They carry traffic inside DNS queries, so
 | Run a DNS tunnel server | [DNSTM](#dnstm) |
 | Connect to a tunnel from your computer | [`vaydns-client`](#vaydns) for VayDNS tunnels, [DNSTC](#dnstc) for DNSTT and Slipstream |
 | Find DNS resolvers that work with a DNSTT or Slipstream tunnel | [dnst-scanner](#dnst-scanner) |
-| Upload fast from a server on a restricted network | DNSTM's [reverse tunnels](https://github.com/net2share/dnstm/blob/main/docs/REVERSE.md) |
+| Upload fast from a server on a restricted network | DNSTM's [reverse tunnels](https://net2share.com/dnstm/reverse/) |
 | Create SSH accounts that can only open tunnels | [SSH Tunnel Users](#ssh-tunnel-users) |
 
 A DNS tunnel has two sides: a server with free internet access, which you or somebody you trust sets up with DNSTM, and a client on your computer. For a new tunnel, we suggest VayDNS. We have no app for phones.
@@ -28,7 +30,7 @@ A DNS tunnel has two sides: a server with free internet access, which you or som
 3. The resolver passes the queries on to the name server of that domain, which is the tunnel server. So your computer only talks to the resolver, not to the tunnel server.
 4. The tunnel server takes the data out and hands it to a proxy or another service, which connects to the internet. The answers come back inside the DNS responses.
 
-To run a tunnel, you need a server with free internet access and a domain with two DNS records: an A record with the address of the server, and an NS record that sends the queries for the tunnel's domain to this server. See [DNS Setup](https://github.com/net2share/dnstm#dns-setup).
+To run a tunnel, you need a server with free internet access and a domain with two DNS records: an A record with the address of the server, and an NS record that sends the queries for the tunnel's domain to this server. See [Set the DNS records](https://net2share.com/dnstm/#1-set-the-dns-records).
 
 > **A DNS tunnel does not make you anonymous.**
 >
@@ -41,7 +43,7 @@ To run a tunnel, you need a server with free internet access and a domain with t
 
 ### [DNSTM](https://github.com/net2share/dnstm)
 
-The DNS Tunnel Manager sets up and manages tunnel servers on Linux, with a menu, commands or a config file.
+The DNS Tunnel Manager sets up and manages tunnel servers on Linux, with a menu, commands or a config file. [Documentation](https://net2share.com/dnstm/)
 
 - **Transports:** VayDNS, DNSTT and Slipstream
 - **Backends:** a built-in SOCKS5 proxy, SSH, Shadowsocks (with Slipstream only), or any TCP address, such as an MTProto proxy
@@ -68,13 +70,13 @@ You need a list of resolvers to test, for example public ones and those of your 
 
 ### [dnst-url-spec](https://github.com/net2share/dnst-url-spec)
 
-The specification of `dnst://` links, which hold the full configuration of a DNS tunnel, including its passwords and keys. It is stable and open to other projects. DNSTM creates such links, and DNSTC reads those for DNSTT and Slipstream. For VayDNS, `dnstm tunnel share --readable` shows the values for `vaydns-client`, and the login of the SOCKS5 proxy. For a tunnel to SSH, you give the SSH login to the command yourself.
+The specification of `dnst://` links, which hold the full configuration of a DNS tunnel, including its passwords and keys. It is stable and open to other projects. DNSTM creates such links, and DNSTC reads those for DNSTT and Slipstream. For VayDNS, `dnstm tunnel share --readable` shows the values for `vaydns-client`, and the login of the SOCKS5 proxy. For a tunnel to SSH, you give the SSH login to the command yourself. [Read it on the website](https://net2share.com/dnst-url-spec/)
 
 ## DNS Tunnel Protocols
 
 ### [VayDNS](https://github.com/net2share/vaydns)
 
-Our own DNS tunnel, and the one that we develop actively.
+Our own DNS tunnel, and the one that we develop actively. [Documentation](https://net2share.com/vaydns/)
 
 - Works over DNS over HTTPS, DNS over TLS, and plain DNS over UDP or TCP
 - Encrypts the traffic between client and server, and checks the server by its public key
@@ -96,7 +98,7 @@ A copy of [slipstream-rust](https://github.com/Mygod/slipstream-rust) with progr
 
 ### [SSH Tunnel Users](https://github.com/net2share/sshtun-user)
 
-Creates and manages SSH users on a Linux server. They can only open tunnels (SOCKS proxy and local port forwarding), and have no shell. They log in with a password or a key. It also hardens the settings of the SSH server, for all logins, and sets up fail2ban against password guessing. DNSTM installs it and uses it for its SSH tunnel users.
+Creates and manages SSH users on a Linux server. They can only open tunnels (SOCKS proxy and local port forwarding), and have no shell. They log in with a password or a key. It also hardens the settings of the SSH server, for all logins, and sets up fail2ban against password guessing. DNSTM installs it and uses it for its SSH tunnel users. [Documentation](https://net2share.com/sshtun-user/)
 
 ### [go-corelib](https://github.com/net2share/go-corelib)
 
